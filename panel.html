@@ -9,10 +9,10 @@ select{width:100%;margin:4px 0 10px}div{display:flex;gap:7px;margin:10px 0}butto
 <small>COURTSIDE / 01</small><h1>双路看球</h1>
 <label>中文画面 · 静音<select id="cn"></select></label>
 <label>英文解说 · 有声<select id="en"></select></label>
-<div><button id="refresh">刷新列表</button><button id="start">连接双路</button></div>
-<p>对照同一次进球或哨声，点击领先的一路让它暂停片刻。可重复调整。</p>
-暂停时长 <select id="delay" style="width:100px"><option>0.2</option><option selected>0.5</option><option>1</option><option>2</option><option>5</option></select> 秒
-<div><button id="picture">画面快了</button><button id="sound">解说快了</button></div>
-<div><button id="lock">已对齐，保持同步</button><button id="stop">断开并恢复静音设置</button></div>
-<output id="status">请先在两个 QQ 域名页面分别播放中英文直播。</output>
+<div><button id="refresh">刷新列表</button><button id="start">自动同步</button></div>
+<p>保持控制窗打开。插件会寻找同一段比赛画面，自动暂停领先的一路并持续复核。</p>
+<div><button id="retry">重新匹配</button><button id="stop">断开并恢复静音设置</button></div>
+<output id="status">请先分别播放中英文直播。</output>
+<p>若播放器限制读帧，请点击两次下方按钮，先选中文标签页，再选英文。两页播放器位置和大小应一致。</p>
+<button id="share">共享单个标签页画面</button>
 <script src="panel.js" type="module"></script></html>
