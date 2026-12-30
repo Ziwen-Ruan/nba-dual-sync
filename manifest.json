@@ -1,0 +1,8 @@
+{
+ "manifest_version":3,"name":"双路看球","version":"0.1.0",
+ "description":"腾讯体育双标签页画面与解说校准",
+ "permissions":["scripting","storage"],
+ "host_permissions":["https://*.qq.com/*"],
+ "action":{"default_title":"双路看球"},
+ "background":{"service_worker":"worker.js"}
+}
