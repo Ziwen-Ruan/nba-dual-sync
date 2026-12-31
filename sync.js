@@ -16,27 +16,29 @@ function distance(a,b){
 }
 // 正数表示中文领先。用落后一路最近的画面，在另一路历史中寻找同一段动作。
 export function match(a,b){
-  if(Math.min(a.length,b.length)<16)return null
+  if(Math.min(a.length,b.length)<64)return null
   const candidates=[]
   for(const [recent,history,sign] of [[b,a,1],[a,b,-1]]){
-    const clip=recent.slice(-16)
-    if(clip.at(-1).at-clip[0].at>2600)continue
+    const clip=recent.slice(-64)
+    // 后台调度可能放慢采样，按实际时间戳匹配，遇到长间断则等待新镜头。
+    if(clip.some((f,i)=>i>0&&f.at-clip[i-1].at>250))continue
     const motion=clip.reduce((s,f)=>s+distance(f.key,clip[0].key),0)/clip.length
     if(motion<5)continue
-    for(let end=15;end<history.length;end++){
+    for(let end=63;end<history.length;end++){
       const lag=clip.at(-1).at-history[end].at
       if(lag < -60 || lag>15000)continue
       let j=end,total=0,count=0
       const offsets=[]
-      for(let i=15;i>=0;i--){
+      for(let i=63;i>=0;i--){
         const target=clip[i].at-lag
         while(j>0&&Math.abs(history[j-1].at-target)<Math.abs(history[j].at-target))j--
-        if(Math.abs(history[j].at-target)>75)continue
-        total+=distance(clip[i].key,history[j].key)
+        if(Math.abs(history[j].at-target)>30)continue
+        // 总分已超过可信上限时省去像素运算，仍保留时间点用于排除重复镜头。
+        if(total<=64*15)total+=distance(clip[i].key,history[j].key)
         offsets.push(sign*(clip[i].at-history[j].at))
         count++
       }
-      if(count>=14)candidates.push({ms:offsets.sort((x,y)=>x-y)[count>>1],score:total/count})
+      if(count>=56)candidates.push({ms:offsets.sort((x,y)=>x-y)[count>>1],score:total/count})
     }
   }
   candidates.sort((x,y)=>x.score-y.score)

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><title>双路看球</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>高清英文直播同步器</title>
 <style>
 body{background:#101921;color:#eef5fa;font:14px/1.55 system-ui;margin:18px}
 h1{font-size:21px;margin:0 0 10px}small{color:#74e6bf;letter-spacing:2px;float:right}
@@ -9,7 +9,7 @@ section{background:#192936;padding:12px;border-radius:10px;margin:12px 0;font-va
 #status{color:#74e6bf;font-weight:600}#clock{float:right;color:#b3c7d4}
 #feeds{font-size:13px;margin-top:6px}#hint{color:#ffce83;margin-bottom:0}
 </style>
-<small>COURTSIDE / 04</small><h1>双路看球</h1>
+<small>COURTSIDE / 05</small><h1>高清英文直播同步器</h1>
 <label>中文画面 · 静音<select id="cn"></select></label>
 <label>英文解说 · 有声<select id="en"></select></label>
 <div><button id="refresh">刷新列表</button><button id="start">自动同步</button></div>
@@ -22,7 +22,7 @@ section{background:#192936;padding:12px;border-radius:10px;margin:12px 0;font-va
 <div><button id="retry">重新匹配</button><button id="stop">断开并恢复静音设置</button></div>
 <details><summary>自动同步策略</summary>
 <p>首次同步后连续检查 5 秒，稳定后每 30 秒复核画面。暂停、缓冲或跳转后自动复核。广告不同、无法匹配时等待。</p>
-<p>偏差小于 200 毫秒不调整，200～500 毫秒连续确认 3 次，超过 500 毫秒确认 2 次，再暂停领先一路。</p></details>
+<p>估计偏差小于 50 毫秒不调整，50～500 毫秒连续确认 3 次，超过 500 毫秒确认 2 次，再暂停领先一路。实际精度受帧率和浏览器调度影响。</p></details>
 <p>若播放器限制读帧，请依次共享中文、英文标签页，保持两页播放器位置和大小一致。</p>
 <button id="share">共享单个标签页画面</button>
 <script src="panel.js" type="module"></script></html>

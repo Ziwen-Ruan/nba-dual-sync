@@ -127,7 +127,7 @@ function begin(label='首次匹配'){
   active=true
   phase=label
   started=Date.now()
-  show(phase+' · 正在采集 0/16 帧')
+  show(phase+' · 正在采集 0/64 帧')
 }
 function release(){
   for(const v of streams)v.srcObject.getTracks().forEach(t=>t.stop())
@@ -143,7 +143,7 @@ el('share').onclick=()=>run(async()=>{
   reset()
   if(streams.length===2)release()
   const stream=await navigator.mediaDevices.getDisplayMedia({
-    video:{displaySurface:'browser',frameRate:12},audio:false,monitorTypeSurfaces:'exclude'
+    video:{displaySurface:'browser',frameRate:40},audio:false,monitorTypeSurfaces:'exclude'
   })
   const track=stream.getVideoTracks()[0]
   if(track.getSettings().displaySurface!=='browser'){
@@ -247,13 +247,13 @@ setInterval(()=>{
       // 读帧成功也可能反复读到同一张图，单独记录每路实际画面的变化。
       if(!last||key.some((v,j)=>v!==last.key[j]))lastChange[i]=at
       history[i].push({at,key})
-      if(history[i].length>180)history[i].shift()
+      if(history[i].length>720)history[i].shift()
     })
     const now=Date.now()
     const elapsed=Math.floor((now-started)/1000)
     const still=lastChange.map(t=>Math.floor((now-t)/1000))
     const frozen=names.filter((_,i)=>still[i]>=4)
-    if(count>=16 && count%4 && count<180 && !frozen.length)return
+    if(count>=64 && count%16 && !frozen.length)return
     el('clock').textContent='本轮 '+elapsed+' 秒'
     el('feeds').textContent=names.map((name,i)=>name+' '+count+' 帧'+
       (still[i]>=4?' · 静止 '+still[i]+' 秒':'')).join('　/　')
@@ -271,8 +271,8 @@ setInterval(()=>{
       return
     }
     el('hint').textContent=normal
-    if(count<16){
-      show(phase+' · 正在采集 '+count+'/16 帧')
+    if(count<64){
+      show(phase+' · 正在采集 '+count+'/64 帧')
       return
     }
     const ms=match(...history)
@@ -281,7 +281,7 @@ setInterval(()=>{
       if(synced)el('syncState').textContent='首次同步已完成 · 等待相同镜头'
       previous=undefined
       confirmations=0
-      const span=Math.min(15,...history.map(h=>(h.at(-1).at-h[15].at)/1000))
+      const span=Math.min(15,...history.map(h=>(h.at(-1).at-h[63].at)/1000))
       show(phase+' · 搜索相同镜头')
       el('feeds').textContent+=' · 可比对 '+Math.max(0,span).toFixed(1)+' 秒时差'
       if(synced)el('hint').textContent='暂未匹配，可能正在播放不同广告。找到共同画面前不会纠偏。'
@@ -291,7 +291,7 @@ setInterval(()=>{
     const {mode,required}=policy(ms)
     // 不把容忍区间内的样本计入纠偏次数，也不混用不同方向的偏差。
     const consistent=previous!==undefined&&policy(previous).mode===mode&&
-      (mode==='aligned'||(Math.sign(previous)===Math.sign(ms)&&Math.abs(previous-ms)<130))
+      (mode==='aligned'||(Math.sign(previous)===Math.sign(ms)&&Math.abs(previous-ms)<50))
     confirmations=consistent?confirmations+1:1
     previous=ms
     if(mode!=='aligned'){
@@ -312,4 +312,4 @@ setInterval(()=>{
     await video(ms>0?0:1,Math.abs(ms)/1000)
     begin('调整后复核')
   })
-},100)
+},25)
