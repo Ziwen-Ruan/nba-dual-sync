@@ -1,4 +1,11 @@
 import assert from 'node:assert/strict'
+import {policy} from '../policy.js'
+for(const sign of [-1,1]){
+  assert.equal(policy(sign*199).mode,'aligned')
+  assert.deepEqual(policy(sign*200),{mode:'small',required:3})
+  assert.deepEqual(policy(sign*500),{mode:'small',required:3})
+  assert.deepEqual(policy(sign*501),{mode:'large',required:2})
+}
 import {signature,match} from '../sync.js'
 // 合成移动纹理，模拟不同帧率与压缩亮度差。
 function pixels(ms,fps,seed=0){
@@ -20,6 +27,7 @@ const elements={}
 globalThis.document={getElementById:id=>elements[id]??={replaceChildren(){}}}
 globalThis.Option=class {}
 const tabs=[{id:1,mutedInfo:{muted:false}},{id:2,mutedInfo:{muted:true}}]
+let offset=500, reads=0, changed=false, unavailable=false
 let tick,delta=0,frozenId=0,ad=false
 // 让面板计时和合成帧共用同一时钟。
 Date.now=()=>delta
@@ -30,8 +38,10 @@ globalThis.chrome={
  storage:{session:{get:async()=>({}),set:async()=>{},remove:async()=>{}}},
  scripting:{executeScript:async({target,args})=>{
    if(args[0])pauses.push([target.tabId,args[0]])
+   if(args[2])return [{frameId:0,result:{changed,unavailable}}]
+   if(args[1])reads++
    const english=target.tabId===2
-   const time=target.tabId===frozenId?0:delta+(english?500:0)
+   const time=target.tabId===frozenId?0:delta+(english?offset:0)
    const frame=pixels(time,english?25:60)
    // 不同广告使用不同空间纹理，单独改变周期波形的相位可能等同于时间平移。
    if(english&&ad)frame.reverse()
@@ -74,5 +84,48 @@ assert.match(elements.hint.textContent,/超过 15 秒/)
 assert.match(elements.feeds.textContent,/可比对 15.0 秒/)
 
 assert.deepEqual(pauses,[[2,.5]])
+// 首次同步后持续核验五秒，之后不再高频读取画面。
+ad=false
+offset=100
+await elements.retry.onclick()
+await advance(40)
+assert.match(elements.syncState.textContent,/已同步 · 持续核验中/)
+assert.match(elements.hint.textContent,/确认稳定性/)
+await advance(50)
+assert.match(elements.feeds.textContent,/下次画面复核/)
+const before=reads
+await advance(270)
+assert.equal(reads,before)
+await advance(30)
+assert.ok(reads>before)
+assert.match(elements.status.textContent,/定时复核/)
+await advance(85)
+assert.match(elements.feeds.textContent,/下次画面复核/)
+const periodicReads=reads
+await advance(180)
+assert.equal(reads,periodicReads)
+await advance(30)
+assert.ok(reads>periodicReads)
+await advance(45)
+changed=true
+await advance(10)
+changed=false
+assert.match(elements.status.textContent,/播放变化后复核/)
+await advance(90)
+unavailable=true
+await advance(10)
+assert.match(elements.status.textContent,/暂停或缓冲/)
+unavailable=false
+offset=900
+await advance(10)
+assert.match(elements.status.textContent,/播放变化后复核/)
+const trace=[]
+for(let i=0;i<50&&pauses.length===1;i++){
+  await advance(1)
+  trace.push(elements.status.textContent)
+}
+assert.ok(trace.some(s=>s.includes('核验 1/2')))
+assert.deepEqual(pauses,[[2,.5],[2,.9]])
 await elements.stop.onclick()
+assert.equal(elements.syncState.textContent,'')
 assert.deepEqual(mute(),[false,true])
