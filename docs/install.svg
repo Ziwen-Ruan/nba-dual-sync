@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="324" viewBox="0 0 960 324" font-family="system-ui,sans-serif" font-size="20" fill="#eaf4ff">
+<title>安装示意图</title>
+<rect width="960" height="324" rx="20" fill="#101921"/>
+<g fill="#00cdef" font-weight="bold"><text x="32" y="44">01　打开扩展管理页</text><text x="600" y="44">02　选择解压后的文件夹</text></g>
+<rect x="32" y="68" width="530" height="217" rx="14" fill="#f6f9fc"/>
+<rect x="52" y="86" width="490" height="36" rx="18" fill="#e2eaf1"/>
+<g fill="#112534"><text x="72" y="111" font-family="monospace">chrome://extensions/</text>
+<text x="60" y="167" font-weight="bold">扩展程序</text><text x="373" y="167">开发者模式</text>
+<rect x="484" y="145" width="48" height="26" rx="13" fill="#08768c"/><circle cx="519" cy="158" r="10" fill="white"/>
+<rect x="58" y="201" width="246" height="52" rx="26" fill="#d8f9ff" stroke="#0099b4" stroke-width="2"/>
+<text x="181" y="234" text-anchor="middle" font-size="18">加载未打包的扩展程序</text>
+<path d="M322 228 H445 Q508 228 508 185 M498 195 L508 185 518 195 M334 218 L322 228 334 238" stroke="#08768c" stroke-width="3" fill="none"/></g>
+<rect x="600" y="68" width="328" height="217" rx="14" fill="#203241"/>
+<path d="M625 101h20l6 6h22v29h-48z" fill="#00cdef"/>
+<text x="685" y="126" font-size="17">nba-dual-sync-v0.5.1</text>
+<path d="M648 150v90m0-60h22m-22 58h22" fill="none" stroke="#7697aa" stroke-width="2"/>
+<text x="682" y="187" fill="#00cdef" font-family="monospace">manifest.json</text>
+<text x="682" y="245" fill="#bed2dc" font-size="17">panel.html 等文件</text>
+</svg>

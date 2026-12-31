@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="436" viewBox="0 0 960 436" font-family="system-ui,sans-serif" font-size="19" fill="#eef5fa">
+<title>同步操作示意图</title>
+<rect width="960" height="436" rx="20" fill="#101921"/>
+<g fill="#00cdef" font-size="21" font-weight="bold"><text x="34" y="48">01　启动同步</text><text x="504" y="48">02　回到中文页看球</text></g>
+<path d="M474 32V405" stroke="#344d5d"/>
+<text x="34" y="98">中文画面 · 静音</text><text x="34" y="202">英文解说 · 有声</text>
+<g fill="#263846"><rect x="34" y="114" width="402" height="54" rx="9"/><rect x="34" y="218" width="402" height="54" rx="9"/><rect x="34" y="298" width="160" height="55" rx="9"/><rect x="504" y="298" width="150" height="55" rx="9"/><rect x="666" y="298" width="260" height="55" rx="9" stroke="#00cdef"/></g>
+<text x="52" y="148">窗口 1 · 第 1 页　腾讯体育</text><text x="52" y="252">窗口 1 · 第 2 页　腾讯体育</text>
+<path d="M395 137l8 8 8-8m-16 104l8 8 8-8" fill="none" stroke="white" stroke-width="2"/>
+<rect x="208" y="298" width="228" height="55" rx="9" fill="#00cdef"/>
+<rect x="504" y="83" width="422" height="189" rx="12" fill="#192936"/>
+<text x="526" y="126" fill="#00cdef" font-weight="bold">已同步 · 持续核验中</text>
+<text x="526" y="166">估计偏差 25 毫秒</text><text x="526" y="205" fill="#b3c7d4" font-size="17">播放状态监测中 · 下次画面复核约 26 秒后</text>
+<text x="526" y="244" font-size="17" fill="#ffce83">请保持此窗口打开，无需切换直播标签页。</text>
+<g text-anchor="middle"><text x="114" y="333">刷新列表</text><text x="322" y="333" font-weight="bold" fill="#071921">自动同步</text><text x="579" y="333">重新匹配</text><text x="796" y="333">断开并恢复静音设置</text></g>
+<g fill="#b3c7d4" font-size="17"><text x="34" y="399">示例中第 1 页播放中文，第 2 页播放英文。</text><text x="504" y="399">看完先点「断开并恢复静音设置」，再关窗口。</text></g>
+</svg>

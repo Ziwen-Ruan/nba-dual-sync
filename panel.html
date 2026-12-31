@@ -1,20 +1,22 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><title>高清英文直播同步器</title>
 <style>
+:root{--accent:#00cdef}
 body{background:#101921;color:#eef5fa;font:14px/1.55 system-ui;margin:18px}
-h1{font-size:21px;margin:0 0 10px}small{color:#74e6bf;font-size:13px;line-height:32px;float:right}
+h1{font-size:21px;margin:0}header{margin-bottom:12px}small{display:flex;gap:4px 12px;flex-wrap:wrap;color:#b3c7d4;font-size:13px}a{color:var(--accent);text-underline-offset:3px}
 select,button{font:inherit;border:none;border-radius:8px;background:#263846;color:inherit;padding:8px;cursor:pointer}
 select{width:100%;margin:3px 0 9px}div{display:flex;gap:7px;margin:8px 0}button{flex:1}button:hover{background:#405568}
-#start{background:#74e6bf;color:#092a25}p{color:#b3c7d4;margin:7px 0}button:disabled{opacity:.55;cursor:default}
+#start{background:var(--accent);color:#071921}p{color:#b3c7d4;margin:7px 0}button:disabled{opacity:.55;cursor:default}
 section{background:#192936;padding:12px;border-radius:10px;margin:12px 0;font-variant-numeric:tabular-nums}
-#status{color:#74e6bf;font-weight:600}#clock{float:right;color:#b3c7d4}
+#status{color:var(--accent);font-weight:600}#clock{float:right;color:#b3c7d4}
 #feeds{font-size:13px;margin-top:6px}#hint{color:#ffce83;margin-bottom:0}
 </style>
-<small id="meta"></small><h1>高清英文直播同步器</h1>
+<header><h1>高清英文直播同步器</h1>
+<small><span id="meta"></span><a href="mailto:ziwen.ruan@gmail.com">ziwen.ruan@gmail.com</a></small></header>
 <label>中文画面 · 静音<select id="cn"></select></label>
 <label>英文解说 · 有声<select id="en"></select></label>
 <div><button id="refresh">刷新列表</button><button id="start">自动同步</button></div>
 <section>
-<article id="syncState" style="font-weight:600;color:#74e6bf"></article>
+<article id="syncState" style="font-weight:600;color:var(--accent)"></article>
 <span id="clock"></span><strong id="status">请先分别播放中英文直播</strong>
 <article id="feeds"></article>
 <p id="hint">请保持此窗口打开，无需切换直播标签页。</p>
