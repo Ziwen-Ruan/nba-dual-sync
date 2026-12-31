@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><title>高清英文直播同步器</title>
 <style>
 body{background:#101921;color:#eef5fa;font:14px/1.55 system-ui;margin:18px}
-h1{font-size:21px;margin:0 0 10px}small{color:#74e6bf;letter-spacing:2px;float:right}
+h1{font-size:21px;margin:0 0 10px}small{color:#74e6bf;font-size:13px;line-height:32px;float:right}
 select,button{font:inherit;border:none;border-radius:8px;background:#263846;color:inherit;padding:8px;cursor:pointer}
 select{width:100%;margin:3px 0 9px}div{display:flex;gap:7px;margin:8px 0}button{flex:1}button:hover{background:#405568}
 #start{background:#74e6bf;color:#092a25}p{color:#b3c7d4;margin:7px 0}button:disabled{opacity:.55;cursor:default}
@@ -9,7 +9,7 @@ section{background:#192936;padding:12px;border-radius:10px;margin:12px 0;font-va
 #status{color:#74e6bf;font-weight:600}#clock{float:right;color:#b3c7d4}
 #feeds{font-size:13px;margin-top:6px}#hint{color:#ffce83;margin-bottom:0}
 </style>
-<small>COURTSIDE / 05</small><h1>高清英文直播同步器</h1>
+<small id="meta"></small><h1>高清英文直播同步器</h1>
 <label>中文画面 · 静音<select id="cn"></select></label>
 <label>英文解说 · 有声<select id="en"></select></label>
 <div><button id="refresh">刷新列表</button><button id="start">自动同步</button></div>
@@ -17,7 +17,7 @@ section{background:#192936;padding:12px;border-radius:10px;margin:12px 0;font-va
 <article id="syncState" style="font-weight:600;color:#74e6bf"></article>
 <span id="clock"></span><strong id="status">请先分别播放中英文直播</strong>
 <article id="feeds"></article>
-<p id="hint">保持控制窗打开，两路正常播放时无需切换标签页。</p>
+<p id="hint">请保持此窗口打开，无需切换直播标签页。</p>
 </section>
 <div><button id="retry">重新匹配</button><button id="stop">断开并恢复静音设置</button></div>
 <details><summary>自动同步策略</summary>

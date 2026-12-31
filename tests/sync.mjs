@@ -34,7 +34,9 @@ let tick,delta=0,frozenId=0,ad=false
 Date.now=()=>delta
 globalThis.setInterval=(f,ms)=>{assert.equal(ms,25);tick=f}
 const pauses=[]
+const manifest=JSON.parse((await import('node:fs')).readFileSync(new URL('../manifest.json',import.meta.url),'utf8'))
 globalThis.chrome={
+ runtime:{getManifest:()=>manifest},
  tabs:{query:async()=>tabs,get:async id=>tabs[id-1],update:async(id,state)=>tabs[id-1].mutedInfo=state},
  storage:{session:{get:async()=>({}),set:async()=>{},remove:async()=>{}}},
  scripting:{executeScript:async({target,args})=>{
@@ -50,9 +52,11 @@ globalThis.chrome={
  }}
 }
 await import('../panel.js')
+assert.equal(elements.meta.textContent,'v'+manifest.version+' · 作者 Ziwen')
 elements.cn.value='1'
 elements.en.value='2'
 await elements.start.onclick()
+assert.equal(elements.hint.textContent,'请保持此窗口打开，无需切换直播标签页。')
 const mute=()=>tabs.map(t=>t.mutedInfo.muted)
 assert.deepEqual(mute(),[true,false])
 const states=[]

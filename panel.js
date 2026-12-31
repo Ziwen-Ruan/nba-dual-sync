@@ -1,11 +1,13 @@
 import {policy,stabilityMs,intervalMs} from './policy.js'
 import {signature,match} from './sync.js'
 const el=id=>document.getElementById(id)
+const {version,author}=chrome.runtime.getManifest()
+el('meta').textContent='v'+version+' · 作者 '+author
 const show=text=>el('status').textContent=text
 let pair, busy=false, previous, active=false, streams=[]
 let history=[[],[]], confirmations=0
 const names=['中文','英文']
-const normal='保持控制窗打开，两路正常播放时无需切换标签页。'
+const normal='请保持此窗口打开，无需切换直播标签页。'
 let started, lastChange, count, phase, stalled
 let stableSince, nextCheck, lastProbe, waiting, synced
 function reset(){

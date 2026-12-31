@@ -1,5 +1,5 @@
 {
- "manifest_version":3,"name":"高清英文直播同步器","version":"0.5.0",
+ "manifest_version":3,"name":"高清英文直播同步器","version":"0.5.1","author":"Ziwen",
  "description":"腾讯体育双标签页画面自动匹配与解说同步",
  "permissions":["scripting","storage"],
  "host_permissions":["https://*.qq.com/*"],
